@@ -16,7 +16,11 @@ Automatic Windows updates download and install on their own. Win Updates Stop ho
 
 While that policy and those services stay off, Windows does not automatically download or install updates. Security fixes stay waiting until you turn scanning back on.
 
-**Check for Updates** temporarily starts the Windows Update service, clears the `NoAutoUpdate` value, starts a scan, and opens Windows Update in Settings. After the settings window opens, the app asks whether you want updates disabled again.
+**Check for Updates** temporarily starts the Windows Update service, clears the `NoAutoUpdate` value, and lists the updates available for this PC. Click a row to pick or clear it. Nothing is downloaded or installed until you choose.
+
+**Download Selected** saves the picked updates in `F:\Testing Updates` for later testing. Each update gets its own folder and a `manifest.json`.
+
+**Install Selected** saves copies in that same folder, then installs the picked updates on this PC. Windows may ask for a restart afterward. When testing is finished, **Disable Updates Now** turns automatic updates off again.
 
 The status panel shows whether the Windows Update service is running, whether the `NoAutoUpdate` policy is set, and whether the app is running as administrator.
 
@@ -37,4 +41,4 @@ The setup file in this repository is `WindowsUpdateController-Setup.exe`. The fu
 
 ## Uninstall
 
-Open **Settings > Apps**, select **Windows Update Controller**, and uninstall it. That removes the program and its shortcuts. Uninstalling does not turn the update services back on. Use **Check for Updates** first if you want Windows Update working again.
+Open **Settings > Apps**, select **Windows Update Controller**, and uninstall it. That removes the program and its shortcuts. Uninstalling does not turn the update services back on. Install the updates you want first if you want them applied before you remove the app.
